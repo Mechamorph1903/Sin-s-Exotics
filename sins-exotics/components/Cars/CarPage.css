@@ -1,0 +1,242 @@
+.container{
+	max-width: 1100px;
+	margin: 0 auto;
+	padding: 16px 20px 40px;
+	/* stack every section in one column, same left edge, even spacing */
+	display: flex;
+	flex-direction: column;
+	gap: 1.25em;
+}
+.container > div > p{ margin: 0; }
+
+/* 3 columns: left and right share the leftover space equally,
+   so the middle (auto) column, the h1, sits in the true center */
+.header{
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 1em;
+	padding-bottom: 0.75em;
+	border-bottom: 2px solid #B11226;
+}
+.header > div{ justify-self: start; }
+.header h1{
+	margin: 0;
+	text-align: center;
+	letter-spacing: 0.5px;
+}
+
+.carousel_and_tag{
+	display: flex;
+	flex-direction: column;
+	align-items: stretch; /* tags + carousel share the page's left edge and full width */
+	min-width: 0;
+
+}
+
+.tags{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0;
+	align-self: flex-start;
+}
+
+.tag{
+	padding: 4px 10px;
+	border-radius: 5px;
+	font-size: 0.85em;
+	font-weight: 600;
+}
+
+.carousel{
+	display: flex;
+	gap: 1em;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	margin: 0.75em 0 0;
+	padding: 10px 0;
+}
+
+.carousel > img{
+	height: 300px;
+	border-radius: 8px;
+	object-fit: cover;
+	scroll-snap-align: start;
+	cursor: zoom-in;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.carousel > img:hover{
+	transform: translateY(-4px) scale(1.05);
+	box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.lightbox{
+	position: fixed; inset: 0;
+	background: rgba(0,0,0,0.85);
+	display: flex; align-items: center; justify-content: center;
+	z-index: 1000; cursor: zoom-out;
+}
+.lightbox > img{ max-width: 90vw; max-height: 90vh; border-radius: 8px; }
+
+.back-link{
+	display: inline-block;
+	color: #C9A227;
+	font-weight: 600;
+	transition: color 0.2s ease;
+}
+.back-link:hover{ color: #F5D76E; }
+
+
+#price{
+	align-self: start;
+}
+
+#price p {
+	font-weight: 700;
+	font-size: x-large;
+}
+
+#price p > span{
+	font-size: 60px;
+}
+
+.request-btn{
+	display: inline-block;
+	border: none;
+	font-size: 1em;
+	cursor: pointer;
+	padding: 10px 18px;
+	border-radius: 6px;
+	background-color: rgb(236, 9, 9);
+	color: #111;
+	font-weight: 600;
+	text-decoration: none;
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.request-btn:hover{
+	background-color: #F5D76E;
+	color: #111;
+	transform: translateY(-2px);
+}
+
+/* inquiry form */
+.inquire_form{
+	background-color: #2a2a2a;
+	border: 1px solid #3a3a3a;
+	border-top: 3px solid #B11226;
+	border-radius: 10px;
+	padding: 20px;
+	width: 100%;
+	max-width: 560px;
+	box-sizing: border-box;
+	position: relative;
+	max-height: 90vh;
+	overflow-y: auto;
+}
+.inquire_form h2{ margin: 0 0 0.5em; font-size: 1.25em; padding-right: 1.5em; }
+
+/* dark backdrop behind the popup, same idea as .lightbox */
+.form_overlay{
+	position: fixed; inset: 0;
+	background: rgba(0,0,0,0.8);
+	display: flex; align-items: center; justify-content: center;
+	padding: 16px;
+	z-index: 1000;
+}
+.close-btn{
+	position: absolute; top: 8px; right: 10px;
+	background: none; border: none;
+	color: #ccc; font-size: 1.6em; line-height: 1;
+	cursor: pointer;
+}
+.close-btn:hover{ color: #fff; }
+/* the unnamed div around From/To: put the two dates side by side */
+.inquire_form form > div{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 1em;
+	margin-top: 6px;
+}
+.inquire_form form{
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.inquire_form label{
+	font-size: 0.9em;
+	color: #ccc;
+	margin-top: 6px;
+}
+.inquire_form input,
+.inquire_form textarea{
+	background-color: #3a3a3a;
+	color: #fff;
+	border: 1px solid #555;
+	border-radius: 6px;
+	padding: 8px 10px;
+	font: inherit;
+}
+.inquire_form input:focus,
+.inquire_form textarea:focus{
+	outline: none;
+	border-color: #C9A227;
+}
+.inquire_form textarea{ min-height: 90px; resize: vertical; }
+.inquire_form .date_label_pair label{ margin-top: 0; }
+.date_label_pair{
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	flex: 1 1 200px;
+}
+.inquire_form button[type="submit"]{
+	margin-top: 12px;
+	align-self: flex-start;
+	background-color: #B11226;
+	color: #fff;
+	border: none;
+	border-radius: 6px;
+	padding: 10px 18px;
+	font-weight: 600;
+	cursor: pointer;
+}
+.inquire_form button[type="submit"]:hover{ background-color: #d4162e; }
+
+/* page is built but invisible while the photos load behind the Loader */
+.loading-hidden{
+	visibility: hidden;
+	position: absolute;
+	left: 0; right: 0; top: 0;
+}
+
+/* Request + Inquiry buttons side by side */
+.action-btns{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+.inquiry-btn{
+	display: inline-block;
+	padding: 10px 18px;
+	border-radius: 6px;
+	background-color: transparent;
+	color: #C9A227;
+	border: 2px solid red;
+	font-size: 1em;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 0.2s ease, color 0.2s ease;
+}
+.inquiry-btn:hover{
+	background-color: #C9A227;
+	border: 2px solid white;
+	color: black;
+}
+/* ready for when you disable Request this car */
+.request-btn:disabled{
+	background-color: #555;
+	color: #999;
+	cursor: not-allowed;
+	transform: none;
+}

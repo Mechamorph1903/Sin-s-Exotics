@@ -5,6 +5,7 @@
 	padding-bottom: 10px;
 	height: 9em;
 	margin-bottom: 4em;
+	z-index: 100; /* stay above hovered car photos; popups use 1000 */
 }
 
 nav{
@@ -19,7 +20,7 @@ nav{
 	border-radius: 15px;
 	
 }
-a{
+nav a{
 	color: red;
 	margin-top: 1em;
 	margin-bottom: 1em;
@@ -31,6 +32,6 @@ a{
 
 }
 
-a:hover{
+nav a:hover{
 	color: rgb(113, 5, 5);
 }

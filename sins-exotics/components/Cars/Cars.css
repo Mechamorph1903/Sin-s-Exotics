@@ -1,21 +1,121 @@
-.carDisplay{
-	display: flex;
-	gap: 3em;
+.cars-root{
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 1.5rem 3rem;
 }
 
+.cars-root > h1{
+	margin: 0 0 1.5rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
 
+/* Responsive grid: as many 260px+ columns as fit */
+.carDisplay{
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	gap: 1.5rem;
+}
+
+/* Undo the global "a" button styles from Nav.css for the card links */
+a.carLinks,
+a.carLinks:hover{
+	display: block;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	border: none;
+	border-radius: 12px;
+	background: none;
+	color: inherit;
+	text-align: left;
+}
 
 .carCard{
-	height: 10em;
-	width: 4em;
-
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+	background-color: #1a1a1a;
+	border: 1px solid #2e2e2e;
+	border-radius: 12px;
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.carCard > img{
-	width: 100px;
-	height: 100px;
+.carLinks:hover .carCard{
+	transform: translateY(-4px);
+	border-color: rgb(185, 1, 1);
+	box-shadow: 0 10px 24px rgba(185, 1, 1, 0.25);
 }
 
-.carLinks{
-	
+.carImgWrap{
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	background-color: #000;
+}
+
+.carImgWrap > img{
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+	transition: transform 0.3s ease;
+}
+
+.carLinks:hover .carImgWrap > img{
+	transform: scale(1.05);
+}
+
+.carInfo{
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	padding: 1rem 1.1rem 1.2rem;
+	flex: 1;
+}
+
+.carInfo p{
+	margin: 0;
+}
+
+.carMake{
+	font-size: 0.8rem;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: rgba(255, 255, 255, 0.55);
+}
+
+.carModel{
+	font-size: 1.2rem;
+	font-weight: 600;
+	color: #fff;
+}
+
+.carTags{
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 0.25rem;
+}
+
+.carTag{
+	font-size: 0.72rem;
+	padding: 2px 9px;
+	border-radius: 999px;
+	border: 1px solid rgb(185, 1, 1);
+	color: #ff6b6b;
+}
+
+.carPrice{
+	margin-top: auto !important;
+	padding-top: 0.6rem;
+	font-size: 1.1rem;
+	font-weight: 700;
+	color: #fff;
+}
+
+.carPrice > span{
+	font-size: 0.85rem;
+	font-weight: 400;
+	color: rgba(255, 255, 255, 0.55);
 }
